@@ -1,13 +1,22 @@
-import { Console, Effect, Option } from "effect";
-import { Argument, Command, Flag } from "effect/cli";
+import { Console, Effect, Match } from "effect";
+import { Argument, Command } from "effect/cli";
+import { day_01 } from "../advent/day_01/day_01";
 
 const day = Argument.Int("day");
 
-export const advent = Command.make("advent", { day }, ({ day }) =>
-  Effect.gen(function* () {
-    yield* Console.log(`Advent of Code - Day ${day}`);
+export const advent = Command.make(
+  "advent",
+  { day },
+  Effect.fn(function* ({ day }) {
+    yield* Console.log(`Advent of Code - Day ${day}\n`);
 
-    return Option.some(0);
+    const result = yield* Match.value(day).pipe(
+      Match.when(1, () => day_01()),
+      Match.orElse(() => Effect.succeed(`No code available for Day ${day}`)),
+    );
+
+    yield* Console.log(result);
+    return result;
   }),
 ).pipe(
   Command.withDescription("Run the code for the Advent of Code challenge"),
