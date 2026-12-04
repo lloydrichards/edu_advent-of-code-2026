@@ -40,7 +40,7 @@ export const day_01 = Effect.fn("day_01")(function* () {
 
   const getTopThree = flow(
     Array.sort(countOrder),
-    Array.reverse,
+    // Array.reverse,
     Array.take(3),
   );
 
