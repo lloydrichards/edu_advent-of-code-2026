@@ -1,0 +1,24 @@
+{
+  "name": "cli-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "bin": {
+    "cli-app": "dist/index.js"
+  },
+  "scripts": {
+    "build": "bun build src/index.ts --outdir=dist --target=bun --minify",
+    "dev": "bun --watch run src/index.ts",
+    "type-check": "tsc --noEmit",
+    "clean": "git clean -xdf .cache .turbo dist node_modules"
+  },
+  "dependencies": {
+    "@effect/platform-bun": "4.1.7",
+    "effect": "4.1.7"
+  },
+  "devDependencies": {
+    "@repo/config-typescript": "workspace:*",
+    "@types/bun": "^1.4.4",
+    "vitest": "^5.1.0"
+  }
+}

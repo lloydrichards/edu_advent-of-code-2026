@@ -1,0 +1,41 @@
+{
+  "name": "edu-advent-of-code-2026",
+  "private": true,
+  "type": "module",
+  "overrides": {
+    "@effect/platform-node-shared": "4.1.7"
+  },
+  "packageManager": "bun@1.4.2",
+  "scripts": {
+    "postprepare": "husky",
+    "lint-staged": "lint-staged",
+    "build": "vp run -r build",
+    "dev": "vp run -r --parallel --no-cache dev",
+    "type-check": "vp run -r type-check",
+    "clean": "vp cache clean && vp run --no-cache --filter \"./apps/**\" --filter \"./packages/**\" clean && git clean -xdf node_modules .cache dist tsconfig.tsbuildinfo",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "vp lint",
+    "lint:fix": "vp lint --fix",
+    "test": "vp run -r test",
+    "prepare": "effect-tsgo patch --oxlint"
+  },
+  "devDependencies": {
+    "husky": "9.1.7",
+    "lint-staged": "17.6.0",
+    "vite-plus": "1.6.0",
+    "oxfmt": "^0.78.0",
+    "oxlint": "1.93.0",
+    "oxlint-tsgolint": "7.0.2006",
+    "vitest": "^5.1.0",
+    "@effect/tsgo": "0.68.1",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "apps/cli-app",
+    "packages/config-typescript"
+  ]
+}

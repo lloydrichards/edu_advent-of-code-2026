@@ -1,0 +1,6 @@
+{
+  "*.{js,jsx,cjs,mjs,ts,tsx,cts,mts}": [
+    "bun run --if-present format --",
+    "bun run lint:fix --"
+  ]
+}

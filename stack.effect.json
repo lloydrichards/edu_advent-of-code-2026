@@ -1,0 +1,21 @@
+{
+  "$schema": "https://stack-effect.lloydrichards.dev/schemas/v1/stack.effect.schema.json",
+  "name": "edu_advent-of-code-2026",
+  "runtime": {
+    "_tag": "bun"
+  },
+  "typescript": "7",
+  "lint": "oxlint",
+  "format": "oxfmt",
+  "test": "vitest",
+  "monorepo": "vite-plus",
+  "catalogs": [
+    {
+      "name": "official"
+    },
+    {
+      "name": "labs",
+      "url": "https://stack-effect.lloydrichards.dev/registry/v1/labs.json"
+    }
+  ]
+}
