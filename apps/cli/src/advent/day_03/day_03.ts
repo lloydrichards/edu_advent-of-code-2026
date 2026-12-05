@@ -1,13 +1,4 @@
-import {
-  Array,
-  Console,
-  Effect,
-  FileSystem,
-  flow,
-  Option,
-  Path,
-  String,
-} from "effect";
+import { Array, Effect, FileSystem, flow, Option, Path, String } from "effect";
 
 export const day_03 = Effect.fn("day_03")(function* () {
   const fs = yield* FileSystem.FileSystem;
@@ -45,14 +36,12 @@ export const day_03 = Effect.fn("day_03")(function* () {
         continue;
       }
       if (nextTree[1] > tree[1]) {
-        if (
-          isRotatedSquare(tree, [
-            nextTree[0]! - tree[0]!,
-            nextTree[1]! - tree[1]!,
-          ])
-        ) {
-          total += 1;
-        }
+        total += isRotatedSquare(tree, [
+          nextTree[0]! - tree[0]!,
+          nextTree[1]! - tree[1]!,
+        ])
+          ? 1
+          : 0;
         continue;
       }
 
@@ -70,8 +59,8 @@ export const day_03 = Effect.fn("day_03")(function* () {
 const makeIsSquare =
   (
     map: [
-      [Option.Option<"#">, ...Option.Option<"#">[]],
-      ...[Option.Option<"#">, ...Option.Option<"#">[]][],
+      [Option.Option<"#">, ...Array<Option.Option<"#">>],
+      ...Array<[Option.Option<"#">, ...Option.Option<"#">[]]>,
     ],
   ) =>
   (current: readonly [number, number], offset: number) => {
@@ -96,8 +85,8 @@ const makeIsSquare =
 const makeIsRotatedSquare =
   (
     map: [
-      [Option.Option<"#">, ...Option.Option<"#">[]],
-      ...[Option.Option<"#">, ...Option.Option<"#">[]][],
+      [Option.Option<"#">, ...Array<Option.Option<"#">>],
+      ...Array<[Option.Option<"#">, ...Option.Option<"#">[]]>,
     ],
   ) =>
   (current: readonly [number, number], offset: [number, number]) => {
