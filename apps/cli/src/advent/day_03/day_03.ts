@@ -27,6 +27,7 @@ export const day_03 = Effect.fn("day_03")(function* () {
 
   const map = parser(input);
   const isSquare = makeIsSquare(map);
+  const isRotatedSquare = makeIsRotatedSquare(map);
   const trees = Array.flatMap(map, (row, y) =>
     Array.map(row, (cell, x) =>
       Option.isSome(cell) ? ([x, y] as const) : undefined,
@@ -40,7 +41,18 @@ export const day_03 = Effect.fn("day_03")(function* () {
       continue;
     }
     for (const nextTree of remainingTrees) {
-      if (!nextTree || nextTree[1] > tree[1]) {
+      if (!nextTree) {
+        continue;
+      }
+      if (nextTree[1] > tree[1]) {
+        if (
+          isRotatedSquare(tree, [
+            nextTree[0]! - tree[0]!,
+            nextTree[1]! - tree[1]!,
+          ])
+        ) {
+          total += 1;
+        }
         continue;
       }
 
@@ -75,6 +87,46 @@ const makeIsSquare =
     const topRight = map[y1]![x1];
     const bottomLeft = map[y0]![x0];
     const bottomRight = map[y1]![x0];
+
+    return [topRight, bottomRight, bottomLeft].every(
+      (d) => d !== undefined && Option.isSome(d),
+    );
+  };
+
+const makeIsRotatedSquare =
+  (
+    map: [
+      [Option.Option<"#">, ...Option.Option<"#">[]],
+      ...[Option.Option<"#">, ...Option.Option<"#">[]][],
+    ],
+  ) =>
+  (current: readonly [number, number], offset: [number, number]) => {
+    if (offset[0] <= 0 || offset[1] <= 0) {
+      return false;
+    }
+
+    const [x0, y0] = current;
+
+    const topRightX = x0 + offset[0];
+    const topRightY = y0 + offset[1];
+
+    const bottomRightX = topRightX - offset[1];
+    const bottomRightY = topRightY + offset[0];
+
+    const bottomLeftX = x0 - offset[1];
+    const bottomLeftY = y0 + offset[0];
+
+    if (
+      topRightY >= map.length ||
+      bottomLeftY >= map.length ||
+      bottomRightY >= map.length
+    ) {
+      return false;
+    }
+
+    const topRight = map[topRightY]?.[topRightX];
+    const bottomLeft = map[bottomLeftY]?.[bottomLeftX];
+    const bottomRight = map[bottomRightY]?.[bottomRightX];
 
     return [topRight, bottomRight, bottomLeft].every(
       (d) => d !== undefined && Option.isSome(d),
