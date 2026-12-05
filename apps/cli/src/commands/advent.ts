@@ -2,6 +2,7 @@ import { Console, Effect, Match } from "effect";
 import { Argument, Command } from "effect/cli";
 import { day_01 } from "../advent/day_01/day_01";
 import { day_02 } from "../advent/day_02/day_02";
+import { day_03 } from "../advent/day_03/day_03";
 
 const day = Argument.Int("day");
 
@@ -14,6 +15,7 @@ export const advent = Command.make(
     const result = yield* Match.value(day).pipe(
       Match.when(1, () => day_01()),
       Match.when(2, () => day_02()),
+      Match.when(3, () => day_03()),
       Match.orElse(() => Effect.succeed(`No code available for Day ${day}`)),
     );
 
