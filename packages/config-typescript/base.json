@@ -58,6 +58,7 @@
           "@effect/sql-sqlite-bun/SqliteMigrator",
           "@effect/sql-sqlite-node",
           "effect/FileSystem",
+          "effect/Graph",
           "effect/Path",
           "effect/PlatformError",
           "effect/Stdio",
