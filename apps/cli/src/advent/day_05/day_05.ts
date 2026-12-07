@@ -66,26 +66,24 @@ export const day_05 = Effect.fn("day_05")(function* () {
 
   const buttons = parseButtons(input);
 
-  const seed: (typeof buttons)[number][][] = [[]];
+  const seen = new Set<string>(["0"]);
+  const pending = ["0"];
 
-  const combos = pipe(
-    Array.range(1, 3),
-    Array.scan(seed, (sequences) =>
-      Array.cartesianWith(sequences, buttons, (sequence, button) => [
-        ...sequence,
-        button,
-      ]),
-    ),
-    Array.drop(1),
-    Array.flatten,
-  );
+  while (pending.length > 0) {
+    const value = pending.shift()!;
+    for (const button of buttons) {
+      const newValue = button(value);
+      if (newValue.length > 4) continue;
+      if (!seen.has(newValue)) {
+        seen.add(newValue);
+        pending.push(newValue);
+      }
+    }
+  }
 
   const result = Number.sumAll(
     pipe(
-      combos,
-      Array.map((sequence) =>
-        sequence.reduce((current, button) => button(current), "0"),
-      ),
+      [...seen.values()],
       Array.map(Number.parse),
       Array.dedupe,
       Array.getSomes,
