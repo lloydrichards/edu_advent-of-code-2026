@@ -107,26 +107,29 @@ export const day_06 = Effect.fn("day_06")(function* () {
   }));
 
   for (const swapped of [true, false]) {
-    for (const signX of [1, -1]) {
-      for (const signY of [1, -1]) {
-        const orient = ([x, y]: readonly [number, number]) =>
-          swapped ? [y * signY, x * signX] : [x * signX, y * signY];
+    for (const [signX, signY] of [
+      [1, 1],
+      [1, -1],
+      [-1, 1],
+      [-1, -1],
+    ] as const) {
+      const orient = ([x, y]: readonly [number, number]) =>
+        swapped ? [y * signY, x * signX] : [x * signX, y * signY];
 
-        const da = anchors[0]!;
-        const [dx, dy] = orient(da.tmp);
+      const da = anchors[0]!;
+      const [dx, dy] = orient(da.tmp);
 
-        const offsetX = da.actual[0] - dx!;
-        const offsetY = da.actual[1] - dy!;
+      const offsetX = da.actual[0] - dx!;
+      const offsetY = da.actual[1] - dy!;
 
-        const fits = anchors.every(({ actual, tmp }) => {
-          const [tx, ty] = orient(tmp);
-          return actual[0] === tx! + offsetX && actual[1] === ty! + offsetY;
-        });
+      const fits = anchors.every(({ actual, tmp }) => {
+        const [tx, ty] = orient(tmp);
+        return actual[0] === tx! + offsetX && actual[1] === ty! + offsetY;
+      });
 
-        if (fits) {
-          const [x, y] = orient(tmpCoord("2026"));
-          return [x! + offsetX, y! + offsetY] as const;
-        }
+      if (fits) {
+        const [x, y] = orient(tmpCoord("2026"));
+        return [x! + offsetX, y! + offsetY] as const;
       }
     }
   }
